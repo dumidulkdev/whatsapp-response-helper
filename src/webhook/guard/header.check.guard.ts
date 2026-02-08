@@ -12,12 +12,16 @@ export class CustomerHeaderGuard implements CanActivate {
     constructor(private readonly configService:ConfigService) {
         this.requiredHeaderValue = this.configService.get<string>("REQUIRED_HEADER_VALUE") || ""
         this.requiredHeaderName = this.configService.get<string>("REQUIRED_HEADER_NAME") || ""
+
+        console.log(this.requiredHeaderValue)
+        console.log(this.requiredHeaderName )
+
     }
 
 
     canActivate(context: ExecutionContext): boolean | Promise<boolean> | Observable<boolean> {
         const request = context.switchToHttp().getRequest();
-        const header_value = request.headers[this.requiredHeaderName];
+        const header_value = request.headers[this.requiredHeaderName.toLowerCase()];
 
         if (!header_value){
             throw new UnauthorizedException("Missing required header")
